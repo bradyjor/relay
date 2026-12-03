@@ -1,0 +1,70 @@
+
+/* base styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #F1F2EE;
+    color: #202125;
+    font-family: "Inter", sans-serif;
+    line-height: 1.5;
+}
+
+.subtitle {
+    color: #656861;
+    margin-top: 12px;
+}
+
+/* branding, header */
+
+.sidebar {
+    background-color: #202125;
+    color: #FFFFFF;
+    padding: 24px;
+}
+
+.logo {
+    color: #DDFB78;
+    font-size: 3rem;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.08em;
+}
+
+/* negative letter spacing creates a tighter logo */
+
+.tagline {
+    color: #BFC1BA;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+}
+
+nav li {
+    flex: 1;
+}
+
+nav a {
+    display: block;
+    background-color: #333438;
+    color: #FFFFFF;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+nav a[aria-current="page"] {
+    background-color: #DDFB78;
+    color: #202125; 
+}
+
+/* ref for attribute selector https://www.w3schools.com/css/css_attribute_selectors.asp */
+
+nav a:hover {
+    background-color: #DDFB78;
+    color: #202125;
+}
