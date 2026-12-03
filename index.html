@@ -3,16 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Relay | Employee Dashboard</title>
+    <title>Relay | Dashboard</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <!-- Google Fonts API reference:
+https://developers.google.com/fonts/docs/css2 -->
+    
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
-    <a href="#main">Skip to Main Content</a>
+    <a class="skip" href="#main">Skip to Main Content</a>
 
-    <header>
-        <h1>Relay</h1>
+    <header class="sidebar">
+        <a class="logo" href="index.html">relay.</a>
+        <p class="tagline">WORK IN SYNC.</p>
 
         <nav>
             <ul>
@@ -23,13 +29,136 @@
     </header>
 
     <main id="main">
+        <p class="eyebrow">YOUR WORKSPACE</p>
+    <h1>Let's get to work.</h1>
+        <p class="subtitle">Here's what's happening on your shift.</p>
+        
         <section id="overview">
-            <h2>Your Shift</h2>
-            <p>Welcome to your shift dashboard.</p>
-        </section>
+            <p class="eyebrow">01 / SHIFT OVERVIEW</p>
+            <h2>Your shift.</h2>
 
+            <div class="dashboard">
+                
+                <div class="card progress">
+                    <div>
+                        <h3>Shift progress</h3>
+                        <p class="number">67%</p>
+                        <p>4 of 6 tasks completed</p>
+                    </div>
+
+                     <div class="circle" aria-hidden="true">
+                         <div class="center"></div>
+                    </div>
+                </div>
+        
+
+                <div class="card remaining">
+                    <h3>Remaining</h3>
+                    <p class="number">02</p>
+                    <p>Tasks to complete</p>
+                </div>
+
+                <div class="card hours">
+                    <h3>Shift hours</h3>
+                    <p class="number">8h</p>
+                    <p>5 AM - 1 PM</p>
+                </div>
+
+            </div>
+        </section>
         <section id="tasks">
-            <h2>Your Tasks</h2>
+            <p class="eyebrow">02 / TASK MANAGEMENT</p>
+            <h2>In your queue.</h2>
+
+            <div class="task">
+                <input type="checkbox" id="task1">
+
+                <div class="details">
+                    <label for="task1">Complete grocery order</label>
+                    <p class="high">High priority</p>
+                </div>
+
+                    <p class="status">In progress</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task2">
+
+                <div class="details">
+                    <label for="task2">Changeover promo display</label>
+                    <p class="medium">Medium priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task3">
+
+                <div class="details">
+                    <label for="task3">Dairy date check</label>
+                    <p class="high">High priority</p>
+                </div>
+
+                    <p class="status">Completed</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task4">
+
+                <div class="details">
+                    <label for="task4">Sweep walk in freezer</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task5">
+
+                <div class="details">
+                    <label for="task5">Work dry backstock</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task6">
+
+                <div class="details">
+                    <label for="task6">Work dairy backstock</label>
+                    <p class="medium">Medium priority</p>
+                </div>
+
+                    <p class="status">in progress</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task7">
+
+                <div class="details">
+                    <label for="task7">Refill bulk bins</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task8">
+
+                <div class="details">
+                    <label for="task8">Scan out spoilage</label>
+                    <p class="Medium">Medium Priority</p>
+                </div>
+
+                    <p class="status">Completed</p>
+            </div>
+       
+        
         </section>
 
         <section id="handoff">
@@ -40,6 +169,6 @@
     <footer>
         <p>Relay | Connecting shifts, connecting teams.</p>
     </footer>
-    
+
 </body>
 </html>
