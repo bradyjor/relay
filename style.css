@@ -1,4 +1,4 @@
-
+console.log("JavaScript is working");
 /* base styling */
 
 * {
@@ -190,4 +190,37 @@ nav a:hover {
     padding: 6px 10px;
     border-radius: 12px;
     font-size: 0.75rem;
+}
+
+/* Shift handoff */
+
+#handoff {
+    background-color: #202125;
+    color: #FFFFFF;
+    padding: 24px;
+    border-radius: 20px;
+}
+
+#handoff .eyebrow {
+    color: #DDFB78;
+}
+
+#handoff form {
+    margin-top: 24px;
+}
+
+#handoff label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#handoff textarea {
+    width: 100%;
+    min-height: 120px;
+    background-color: #303135;
+    color: #FFFFFF;
+    padding: 16px;
+    border: 1px solid #737570;
+    border-radius: 12px;
+    font-family: "Inter", sans-serif;
 }

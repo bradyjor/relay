@@ -6,8 +6,8 @@
     <title>Relay | Dashboard</title>
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-    <!-- Google Fonts API reference:
-https://developers.google.com/fonts/docs/css2 -->
+
+<!-- Google Fonts API reference: https://developers.google.com/fonts/docs/css2 -->
     
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -42,8 +42,8 @@ https://developers.google.com/fonts/docs/css2 -->
                 <div class="card progress">
                     <div>
                         <h3>Shift progress</h3>
-                        <p class="number">67%</p>
-                        <p>4 of 6 tasks completed</p>
+                        <p class="number" id="percentage">25%</p>
+                        <p id=""completed-count">2 of 8 tasks completed</p>
                     </div>
 
                      <div class="circle" aria-hidden="true">
@@ -54,7 +54,7 @@ https://developers.google.com/fonts/docs/css2 -->
 
                 <div class="card remaining">
                     <h3>Remaining</h3>
-                    <p class="number">02</p>
+                    <p class="number" id="remaining-count">6</p>
                     <p>Tasks to complete</p>
                 </div>
 
@@ -93,7 +93,7 @@ https://developers.google.com/fonts/docs/css2 -->
             </div>
 
             <div class="task">
-                <input type="checkbox" id="task3">
+                <input type="checkbox" id="task3" checked>
 
                 <div class="details">
                     <label for="task3">Dairy date check</label>
@@ -148,7 +148,7 @@ https://developers.google.com/fonts/docs/css2 -->
             </div>
 
             <div class="task">
-                <input type="checkbox" id="task8">
+                <input type="checkbox" id="task8" checked>
 
                 <div class="details">
                     <label for="task8">Scan out spoilage</label>
@@ -157,12 +157,22 @@ https://developers.google.com/fonts/docs/css2 -->
 
                     <p class="status">Completed</p>
             </div>
-       
-        
         </section>
 
         <section id="handoff">
-            <h2>Shift Handoff</h2>
+            <p class="eyebrow">03 / SHIFT HANDOFF</p>
+            <h2>Pass it on</h2>
+            <p>A great shift starts where the last one left off.</p>
+            
+<!-- reference: https://www.w3schools.com/html/html_form_elements.asp?utm_source=chatgpt.com -->
+            <form>
+                <label for="notes">Notes for the next shift</label>
+
+                <textarea id="notes" name="notes"
+                    placeholder="What should the next team know?"></textarea>
+
+                <button type="submit">Submit handoff</button>
+            </form>
         </section>
     </main>
 
