@@ -43,7 +43,7 @@
                     <div>
                         <h3>Shift progress</h3>
                         <p class="number" id="percentage">25%</p>
-                        <p id=""completed-count">2 of 8 tasks completed</p>
+                        <p id="completed-count">2 of 8 tasks completed</p>
                     </div>
 
                      <div class="circle" aria-hidden="true">
@@ -165,7 +165,7 @@
             <p>A great shift starts where the last one left off.</p>
             
 <!-- reference: https://www.w3schools.com/html/html_form_elements.asp?utm_source=chatgpt.com -->
-            <form>
+            <form id="handoff-form">
                 <label for="notes">Notes for the next shift</label>
 
                 <textarea id="notes" name="notes"
@@ -173,6 +173,13 @@
 
                 <button type="submit">Submit handoff</button>
             </form>
+
+<!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live -->
+ 
+<div class="latest">
+    <h3>Latest handoff</h3>
+    <p id="latest-note" aria-live="polite"></p>
+ </div>
         </section>
     </main>
 

@@ -64,3 +64,42 @@ for (var i = 0; i < tasks.length; i++) {
 }
 
 updateProgress();
+
+//shift handoff form
+
+var form = document.getElementById("handoff-form");
+var notes = document.getElementById("notes");
+var latest = document.getElementById("latest-note");
+
+// prevenet form from refreshing page
+// https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+// https://www.w3schools.com/jsref/jsref_trim_string.asp
+
+function submitHandoff(event) {
+    event.preventDefault();
+
+    if (notes.value.trim() !== "") {
+        latest.textContent = notes.value;
+
+        // save latest handoff
+        // https://www.w3schools.com/js/js_api_web_storage.asp
+        localStorage.setItem("relay-handoff", notes.value);
+
+        notes.value = "";
+    }
+}
+
+// external event listener
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event
+
+form.addEventListener("submit", submitHandoff);
+
+// retrieve saved handoff
+var savedNote = localStorage.getItem("relay-handoff");
+
+if (savedNote !== null) {
+    latest.textContent = savedNote;
+}
+else {
+    latest.textContent = "No handoff submitted yet.";
+}

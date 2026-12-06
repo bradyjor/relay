@@ -1,4 +1,3 @@
-console.log("JavaScript is working");
 /* base styling */
 
 * {
@@ -140,7 +139,7 @@ nav a:hover {
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background: conic-gradient(#202125 0% 67%, #BBD464 67% 100%);
+    background: conic-gradient(#202125 0% 25%, #BBD464 0% 25%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -192,6 +191,20 @@ nav a:hover {
     font-size: 0.75rem;
 }
 
+.task.completed {
+    background-color: #F5F8EC;
+}
+
+.task.completed label {
+    text-decoration: line-through;
+    color: #656861;
+}
+
+.task.completed .status {
+    background-color: #DDFB78;
+    color: #202125;
+}
+
 /* Shift handoff */
 
 #handoff {
@@ -223,4 +236,26 @@ nav a:hover {
     border: 1px solid #737570;
     border-radius: 12px;
     font-family: "Inter", sans-serif;
+}
+
+.latest {
+    margin-top: 24px;
+    border-top: 1px solid #737570;
+    padding-top: 20px;
+}
+
+.latest h3 {
+    color: #DDFB78;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* https://www.w3schools.com/cssref/css3_pr_overflow-wrap.php */
+
+.latest p { 
+    background-color: #303135;
+    padding: 16px;
+    border-radius: 12px;
+    overflow-wrap: break-word;
 }
