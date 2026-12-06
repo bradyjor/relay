@@ -5,9 +5,25 @@ var tasks = document.querySelectorAll(".task input");
 function updateProgress() {
     var completed = 0;
 
+// select task status labels and cards
+var statuses = document.querySelectorAll(".task .status");
+var cards = document.querySelectorAll(".task");
+
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+
 for (var i = 0; i < tasks.length; i++) {
+
+// save task progress (local storage)
+// https://www.w3schools.com/js/js_api_web_storage.asp
+localStorage.setItem("relay-" + tasks[i].id, tasks[i].checked);
     if (tasks[i].checked) {
-        completed = completed + 1;
+        completed = completed + 1; 
+        statuses[i].textContent = "Completed";
+        cards[i].classList.add("completed");
+    }
+    else {
+        statuses[i].textContent = "To do";
+        cards[i].classList.remove("completed");
     }
 }
 
@@ -34,7 +50,16 @@ document.querySelector(".circle").style.background =
 // https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event
 // https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
 
+// retrieve saved task progress
+// https://www.w3schools.com/js/js_api_web_storage.asp 
+
 for (var i = 0; i < tasks.length; i++) {
+    var saved = localStorage.getItem("relay-" + tasks[i].id);
+
+    if (saved !== null) {
+        tasks[i].checked = (saved === "true");
+    }
+
     tasks[i].addEventListener("change", updateProgress);
 }
 
