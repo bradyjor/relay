@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relay | Management</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+<!-- Google Fonts API reference: https://developers.google.com/fonts/docs/css2 -->
+    
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to Main Content</a>
+
+    <header class="sidebar">
+        <a class="logo" href="index.html">relay.</a>
+        <p class="tagline">WORK IN SYNC.</p>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Employee</a></li>
+                <li><a href="manager.html" aria-current="page">Management</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <p class="eyebrow">MANAGEMENT WORKSPACE</p>
+        <h1>Keep things moving.</h1>
+        <p class="subtitle">Manage your team and stay ahead of the next shift.</p>
+        
+        <section id="overview">
+            <p class="eyebrow">01 / SHIFT OVERVIEW</p>
+            <h2>Your team.</h2>
+
+            <div class="dashboard">
+                
+                <div class="card progress">
+                    <div>
+                        <h3>Team progress</h3>
+                        <p class="number" id="percentage">25%</p>
+                        <p id="completed-count">2 of 8 tasks completed</p>
+                    </div>
+
+                     <div class="circle" aria-hidden="true">
+                         <div class="center"></div>
+                    </div>
+                </div>
+        
+
+                <div class="card remaining">
+                    <h3>Remaining</h3>
+                    <p class="number" id="remaining-count">6</p>
+                    <p>Tasks awaiting completion</p>
+                </div>
+
+                <div class="card hours">
+                    <h3>Assigned tasks</h3>
+                    <p class="number">8</p>
+                    <p>Total team tasks</p>
+                </div>
+
+            </div>
+        </section>
+        <section id="tasks">
+            <p class="eyebrow">02 / TASK MANAGEMENT</p>
+            <h2>In your queue.</h2>
+
+            <div class="task">
+                <input type="checkbox" id="task1">
+
+                <div class="details">
+                    <label for="task1">Complete grocery order</label>
+                    <p class="high">High priority</p>
+                </div>
+
+                    <p class="status">In progress</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task2">
+
+                <div class="details">
+                    <label for="task2">Changeover promo display</label>
+                    <p class="medium">Medium priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task3" checked>
+
+                <div class="details">
+                    <label for="task3">Dairy date check</label>
+                    <p class="high">High priority</p>
+                </div>
+
+                    <p class="status">Completed</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task4">
+
+                <div class="details">
+                    <label for="task4">Sweep walk in freezer</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task5">
+
+                <div class="details">
+                    <label for="task5">Work dry backstock</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task6">
+
+                <div class="details">
+                    <label for="task6">Work dairy backstock</label>
+                    <p class="medium">Medium priority</p>
+                </div>
+
+                    <p class="status">in progress</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task7">
+
+                <div class="details">
+                    <label for="task7">Refill bulk bins</label>
+                    <p class="low">Low priority</p>
+                </div>
+
+                    <p class="status">To do</p>
+            </div>
+
+            <div class="task">
+                <input type="checkbox" id="task8" checked>
+
+                <div class="details">
+                    <label for="task8">Scan out spoilage</label>
+                    <p class="Medium">Medium Priority</p>
+                </div>
+
+                    <p class="status">Completed</p>
+            </div>
+        </section>
+
+        <section id="handoff">
+            <p class="eyebrow">03 / SHIFT HANDOFF</p>
+            <h2>Pass it on</h2>
+            <p>A great shift starts where the last one left off.</p>
+            
+<!-- reference: https://www.w3schools.com/html/html_form_elements.asp?utm_source=chatgpt.com -->
+            <form id="handoff-form">
+                <label for="notes">Notes for the next shift</label>
+
+                <textarea id="notes" name="notes"
+                    placeholder="What should the next team know?"></textarea>
+
+                <button type="submit">Submit handoff</button>
+            </form>
+
+<!-- https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live -->
+ 
+<div class="latest">
+    <h3>Latest handoff</h3>
+    <p id="latest-note" aria-live="polite"></p>
+ </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Relay | Connecting shifts, connecting teams.</p>
+    </footer>
+
+</body>
+</html>
