@@ -259,3 +259,32 @@ nav a:hover {
     border-radius: 12px;
     overflow-wrap: break-word;
 }
+
+/* Manager page */
+
+.assignment {
+    margin-bottom: 25px;
+}
+
+#assignment-form {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#assignment-form label {
+    font-weight: 600;
+}
+
+#assignment-form input, 
+#assignment-form select {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-family: inherit; 
+    font-size: 16px;
+}
+
+#assignment-form button {
+    margin-top: 10px
+}

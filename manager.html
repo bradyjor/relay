@@ -10,6 +10,7 @@
 <!-- Google Fonts API reference: https://developers.google.com/fonts/docs/css2 -->
     
     <link rel="stylesheet" href="style.css">
+    <script src="manager.js" defer></script>
     
 </head>
 
@@ -60,7 +61,7 @@
 
                 <div class="card hours">
                     <h3>Assigned tasks</h3>
-                    <p class="number">8</p>
+                    <p class="number" id="total-count">8</p>
                     <p>Total team tasks</p>
                 </div>
 
@@ -68,8 +69,30 @@
         </section>
         <section id="tasks">
             <p class="eyebrow">02 / TASK MANAGEMENT</p>
-            <h2>In your queue.</h2>
+            <h2>Manage you Team.</h2>
 
+    <!-- Reference: https://www.w3schools.com/html/html_form_elements.asp -->
+
+        <div class="card assignment">
+            <h3>Assign a task.</h3>
+
+            <form id="assignment-form">
+                <label for="task-name">Task description</label>
+                <input type="text" id="task-name" required>
+
+                <label for="team">Assigned to</label>
+                <select id="team">
+                    <option>Grocery</option>
+                    <option>Dairy</option>
+                    <option>Merchandising</option>
+                    <option>Enitre Team</option>
+                </select>
+
+                <button type="submit">Assign task</button>
+            </form>
+        </div>
+
+        <div id="task-list">
             <div class="task">
                 <input type="checkbox" id="task1">
 
@@ -152,7 +175,7 @@
 
                 <div class="details">
                     <label for="task8">Scan out spoilage</label>
-                    <p class="Medium">Medium Priority</p>
+                    <p class="medium">Medium Priority</p>
                 </div>
 
                     <p class="status">Completed</p>
