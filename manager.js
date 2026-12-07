@@ -127,7 +127,7 @@ function assignTask(event) {
     }
 
     // create new task card
-    var card = document.creatElement("div");
+    var card = document.createElement("div");
     card.classList.add("task");
 
     // create checkbox
