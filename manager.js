@@ -119,12 +119,42 @@ var team = document.getElementById("team");
 var priority = document.getElementById("priority");
 var taskList = document.getElementById("task-list");
 
+// save and retrieve assigned tasks
+// https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API
+
+var assignedTasks = []
+var savedTasks = localStorage.getItem("relay-assigned-tasks");
+
+if (savedTasks !== null) {
+    assignedTasks = JSON.parse(savedTasks);
+}
+
 function assignTask(event) {
     event.preventDefault();
 
     if (taskName.value.trim() === "") {
         return;
     }
+
+    var newTask = {
+        id: "assigned-task" + (assignedTasks.length + 1),
+        name: taskName.value,
+        team: team.value,
+        priority: priority.value
+    };
+
+    assignedTasks.push(newTask);
+
+    localStorage.setItem("relay-assigned-tasks", JSON.stringify(assignedTasks));
+
+    createTask(newTask.name, newTask.team, newTask.priority, newTask.id);
+
+    updateProgress();
+    taskName.value = "";
+}
+
+function createTask(name, assignedTeam, assignedPriority, id) {
+
 
     // create new task card
     var card = document.createElement("div");
@@ -133,7 +163,8 @@ function assignTask(event) {
     // create checkbox
     var checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.id = "task" + (tasks.length + 1);
+    checkbox.id = id;
+    checkbox.checked = (localStorage.getItem("relay-manager-" + id) === "true");
 
     //create task details
     var details = document.createElement("div");
@@ -141,7 +172,7 @@ function assignTask(event) {
 
 var label = document.createElement("label");
 label.htmlFor = checkbox.id;
-label.textContent = taskName.value;
+label.textContent = name;
 
 // creat priority levbal
 
@@ -174,9 +205,22 @@ taskList.appendChild(card);
 
 checkbox.addEventListener("change", updateProgress);
 
-updateProgress();
+taskList.appendChild(card);
 
-taskName.value = "";
-
+checkbox.addEventListener("change", updateProgress);
 }
+
 assignment.addEventListener("submit", assignTask);
+
+//Restore saved tasks
+
+for (var i = 0; i < assignedTasks.length; i++) {
+    createTask(
+        assignedTasks[i].name,
+        assignedTasks[i].team,
+        assignedTasks[i].priority,
+        assignedTasks[i].id
+    );
+}
+
+updateProgress();
