@@ -379,7 +379,7 @@ nav a:hover {
     background-color: #DDFB78;
     color: #202125;
     padding: 12px;
-    z-index 10;
+    z-index: 10;
 }
 
 .nav-heading {
@@ -392,5 +392,22 @@ nav a:hover {
 
 .sidebar nav ul {
     margin-top: 12px;
+}
+
+.error-page { 
+    text-align: center;
+    padding: 100px 200px;
+}
+
+.error-page h1 {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.error-page a {
+    display: inline-block;
+    margin-top: 24px;
+    font-weight: 600;
+    text-decoration: underline;
 }
   

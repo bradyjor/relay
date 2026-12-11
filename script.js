@@ -1,3 +1,16 @@
+// retrieve tasks assigned by manager
+// https://www.w3schools.com/js/js_api_web_storage.asp
+
+var taskList = document.getElementById("tasks");
+var assignedTasks = [];
+var savedTasks = localStorage.getItem("relay-assigned-tasks");
+
+if (savedTasks !== null) {
+    assignedTasks = JSON.parse(savedTasks);
+}
+
+
+
 // select all task checkboxes
 // https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll
 
@@ -15,7 +28,8 @@ for (var i = 0; i < tasks.length; i++) {
 
 // save task progress (local storage)
 // https://www.w3schools.com/js/js_api_web_storage.asp
-localStorage.setItem("relay-" + tasks[i].id, tasks[i].checked);
+
+localStorage.setItem("relay-manager-" + tasks[i].id, tasks[i].checked);
     if (tasks[i].checked) {
         completed = completed + 1; 
         statuses[i].textContent = "Completed";
@@ -54,7 +68,7 @@ document.querySelector(".circle").style.background =
 // https://www.w3schools.com/js/js_api_web_storage.asp 
 
 for (var i = 0; i < tasks.length; i++) {
-    var saved = localStorage.getItem("relay-" + tasks[i].id);
+    var saved = localStorage.getItem("relay-manager-" + tasks[i].id);
 
     if (saved !== null) {
         tasks[i].checked = (saved === "true");
