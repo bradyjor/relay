@@ -28,12 +28,28 @@ localStorage.setItem("relay-manager-" + tasks[i].id, tasks[i].checked);
     }
 }
 
+// Display empty state when there aren't tasks
+//https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/hidden
+
+var emptyState = document.getElementById("empty-state");
+
+if (document.querySelectorAll(".task").length === 0) {
+    emptyState.hidden = false;
+}
+else {
+    emptyState.hidden = true;
+}
+
 var remaining = tasks.length - completed;
 
 // Round percentage to whole number
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/round
 
-var percentage = Math.round(completed / tasks.length * 100);
+var percentage = 0;
+
+if (tasks.length > 0) {
+    percentage = Math.round(completed / tasks.length * 100);
+}
 
 document.getElementById("percentage").textContent = percentage + "%";
 document.getElementById ("completed-count").textContent = completed + " of " + tasks.length + " tasks completed";
@@ -137,7 +153,8 @@ function assignTask(event) {
     }
 
     var newTask = {
-        id: "assigned-task" + (assignedTasks.length + 1),
+        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now
+        id: "assigned-task" + Date.now(),
         name: taskName.value,
         team: team.value,
         priority: priority.value
@@ -177,18 +194,27 @@ label.textContent = name;
 // creat priority levbal
 
 var level = document.createElement("p");
-level.classList.add(priority.value.toLowerCase());
-level.textContent = priority.value + " priority";
+level.classList.add(assignedPriority.toLowerCase());
+level.textContent = assignedPriority + " priority";
 
 // display assigned department
 var department = document.createElement("p");
-department.textContent = team.value;
+department.textContent = assignedTeam;
 
 // create task status
 var taskStatus = document.createElement("p");
 taskStatus.classList.add("status");
 taskStatus.textContent = "To do";
 
+// create delete button
+var deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.textContent = "Delete";
+deleteButton.classList.add("delete-button");
+
+deleteButton.addEventListener("click", function() {
+    deleteTask(id, card);
+});
 
 // assemble the task card
 // https://www.w3schools.com/jsref/met_node_appendchild.asp
@@ -200,10 +226,7 @@ details.appendChild(department);
 card.appendChild(checkbox);
 card.appendChild(details);
 card.appendChild(taskStatus);
-
-taskList.appendChild(card);
-
-checkbox.addEventListener("change", updateProgress);
+card.appendChild(deleteButton);
 
 taskList.appendChild(card);
 
@@ -211,6 +234,28 @@ checkbox.addEventListener("change", updateProgress);
 }
 
 assignment.addEventListener("submit", assignTask);
+
+// delete assigned task
+function deleteTask(id, card) {
+
+    // https://www.w3schools.com/jsref/jsref_splice.asp
+    for (var i = 0; i < assignedTasks.lenth; i++) {
+        if (assignedTasks[i].id === id) {
+            assignedTasks.splice(i, 1);
+            break
+        }
+    }
+
+    localStorage.setItem("relay-assigned-tasks", JSON.stringify(assignedTasks));
+
+    localStorage.removeItem("relay-manager-" + id);
+    localStorage.removeItem("relay-" + id);
+    
+    // https://www.w3schools.com/jsref/met_node_removechild.asp
+    taskList.removeChild(card);
+
+    updateProgress();
+}
 
 //Restore saved tasks
 
