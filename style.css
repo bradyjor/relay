@@ -387,7 +387,8 @@ nav a:hover {
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.12em
+    letter-spacing: 0.12em;
+    margin-top: 24px;
 }
 
 .sidebar nav ul {
