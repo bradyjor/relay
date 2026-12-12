@@ -1,0 +1,9 @@
+Welcome to the README! I didn't really get a chance to do much here this time around, but I will in the future! This is copy and pasted from my proposal: 
+
+# Relay
+
+## The problem and the solution 
+
+If you've ever worked in a service position, you probably remember the moment when you walk in and, before you can even take your coat off, a coworker from a shift before you walks up, rattles off a few sentences to catch you up, and walks away. Did the coworker cover everything? Do you remember each thing they said? You go to check the old team clipboard with the task list, and it appears that someone forgot to change the paper out again- the checklist is from last week. Even when it is current, you have to walk to the back room every time you need to cross something out and see what's next, and most of your coworkers don't have time to keep going back and forth to check it throughout the shift, so it isn't updated often. It's inconvenient, unreliable, and time-consuming. Plus, when nothing got checked off for the previous shift, how do we know if the team just forgot or if they genuinely didn't do it?
+
+Having personally worked in retail operations, I've experienced firsthand how gaps in communication between coworkers and between shifts can make it difficult to maintain task list continuity. Relay is a web-based application designed to streamline this process. It is a mobile-first website and can be used on smartphones, company mobile devices (like the handheld Honeywell or Toast tablet), and desktop computers. It is a centralized place to track tasks, communicate priorities, share shift summaries for shift handoffs, and post important updates. Now you can remember those sentences your coworker rattled off (because they wrote them, instead), and you know exactly what tasks are the most crucial. Managers can even change tasks, priorities, or delegation to better suit the workplace in practice, not just in theory.
