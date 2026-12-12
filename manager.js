@@ -239,7 +239,7 @@ assignment.addEventListener("submit", assignTask);
 function deleteTask(id, card) {
 
     // https://www.w3schools.com/jsref/jsref_splice.asp
-    for (var i = 0; i < assignedTasks.lenth; i++) {
+    for (var i = 0; i < assignedTasks.length; i++) {
         if (assignedTasks[i].id === id) {
             assignedTasks.splice(i, 1);
             break

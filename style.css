@@ -29,7 +29,7 @@ body {
 
 h1, h2 {
     font-family: "Space Grotesk", sans-serif;
-    letter-spacing: -0.04;
+    letter-spacing: -0.05em;
     margin-top: 8px;
     margin-bottom: 12px;
 }
@@ -396,7 +396,7 @@ nav a:hover {
 
 .error-page { 
     text-align: center;
-    padding: 100px 200px;
+    padding: 60px 20px;
 }
 
 .error-page h1 {
@@ -433,4 +433,14 @@ nav a:hover {
 
 .delete-button:hover {
     background-color: #fce8e8;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
 }

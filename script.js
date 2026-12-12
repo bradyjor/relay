@@ -62,6 +62,7 @@ var percentage = 0;
 
 if (tasks.length > 0) {
     percentage = Math.round(completed / tasks.length * 100);
+}
 
 document.getElementById("percentage").textContent = percentage + "%";
 document.getElementById ("completed-count").textContent = completed + " of " + tasks.length + " tasks completed";
@@ -131,10 +132,4 @@ if (savedNote !== null) {
 }
 else {
     latest.textContent = "No handoff submitted yet.";
-}
-
-var percentage = 0;
-
-if (tasks.length > 0) {
-    percentage = Math.round(completed / tasks.length * 100);
 }
